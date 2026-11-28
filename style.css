@@ -1,0 +1,3385 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+table th {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    white-space: normal !important;
+}
+
+/* ========================================
+   نظام الفواتير المتقدم - DCHC
+   تصميم عصري بقائمة جانبية | داكن/فاتح
+   جميع الحقوق محفوظة © 2026
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+}
+
+:root {
+    --sidebar-w: 280px;
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --accent: #f59e0b;
+    --accent2: #06b6d4;
+    --radius-sm: 12px;
+    --radius: 20px;
+    --transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ========================================
+   الوضع الداكن (افتراضي)
+======================================== */
+.dark-mode {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --bg-card2: #273548;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --border-light: rgba(255,255,255,0.04);
+    --danger: #ef4444;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --shadow: 0 4px 20px rgba(0,0,0,0.3);
+    --glass: rgba(30,41,59,0.8);
+    --blur: blur(20px);
+    --bg-hover: rgba(255,255,255,0.03);
+    --input-bg: rgba(15,23,42,0.6);
+    --modal-overlay: rgba(0,0,0,0.7);
+    --table-stripe: rgba(255,255,255,0.02);
+    --badge-info: rgba(6,182,212,0.15);
+    --badge-info-text: #22d3ee;
+}
+
+/* ========================================
+   الوضع الفاتح
+======================================== */
+.light-mode {
+    --bg: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-card2: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --border-light: rgba(0,0,0,0.06);
+    --danger: #ef4444;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06);
+    --glass: rgba(255,255,255,0.9);
+    --blur: blur(12px);
+    --bg-hover: rgba(0,0,0,0.02);
+    --input-bg: #ffffff;
+    --modal-overlay: rgba(15,23,42,0.5);
+    --table-stripe: rgba(0,0,0,0.01);
+    --badge-info: rgba(6,182,212,0.1);
+    --badge-info-text: #0891b2;
+}
+
+body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ========================================
+   شاشة تسجيل الدخول
+======================================== */
+.login-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.login-container {
+    background: var(--bg-card);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    animation: slideUp 0.5s ease;
+    border: 1px solid var(--border-light);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header .logo {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--accent), #d97706);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: #0f172a;
+    font-size: 2.5em;
+    box-shadow: 0 4px 15px rgba(245,158,11,0.3);
+}
+
+.login-header h2 {
+    color: var(--text);
+    font-size: 1.8em;
+    margin-bottom: 5px;
+}
+
+.login-header p {
+    color: var(--text-muted);
+    font-size: 0.95em;
+}
+
+.login-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 25px;
+    background: var(--bg-hover);
+    padding: 5px;
+    border-radius: 50px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.95em;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-family: 'Cairo', sans-serif;
+}
+
+.tab-btn.active {
+    background: var(--bg-card);
+    color: var(--text);
+    box-shadow: var(--shadow);
+}
+
+.login-form {
+    display: none;
+}
+
+.login-form.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+.form-group label i {
+    margin-left: 5px;
+    color: var(--primary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: 'Cairo', sans-serif;
+}
+
+.login-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(99,102,241,0.3);
+}
+
+.login-message {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 0.95em;
+    display: none;
+}
+
+.login-message.error {
+    display: block;
+    background: rgba(239,68,68,0.1);
+    color: var(--danger);
+    border: 1px solid rgba(239,68,68,0.2);
+}
+
+.login-message.success {
+    display: block;
+    background: rgba(34,197,94,0.1);
+    color: var(--success);
+    border: 1px solid rgba(34,197,94,0.2);
+}
+
+.login-message.info {
+    display: block;
+    background: rgba(99,102,241,0.1);
+    color: var(--primary);
+    border: 1px solid rgba(99,102,241,0.2);
+}
+
+.form-text {
+    display: block;
+    font-size: 0.8em;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+/* ========================================
+   الشريط الجانبي
+======================================== */
+.sidebar {
+    width: var(--sidebar-w);
+    background: var(--glass);
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.sidebar-header {
+    padding: 22px 18px 18px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.sidebar-logo {
+    width: 58px;
+    height: 58px;
+    background: linear-gradient(135deg, var(--accent), #d97706);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-size: 1.7em;
+    color: #0f172a;
+    box-shadow: 0 6px 20px rgba(245,158,11,0.3);
+}
+
+.sidebar-header h2 {
+    font-size: 0.95em;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.sidebar-header p {
+    font-size: 0.62em;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+}
+
+.sidebar-user {
+    margin: 14px 14px 8px;
+    padding: 12px;
+    background: var(--bg-hover);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border-light);
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1em;
+    flex-shrink: 0;
+    color: #fff;
+}
+
+.user-info .uname {
+    font-weight: 700;
+    font-size: 0.85em;
+}
+
+.user-info .urole {
+    font-size: 0.7em;
+    color: var(--accent);
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 8px 12px;
+    overflow-y: auto;
+}
+
+.nav-section {
+    font-size: 0.6em;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    padding: 16px 12px 8px;
+    text-transform: uppercase;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.88em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 2px;
+}
+
+.sidebar-nav a:hover {
+    background: var(--bg-hover);
+    color: var(--text);
+}
+
+.sidebar-nav a.active {
+    background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(99,102,241,0.05));
+    color: #fff;
+    font-weight: 600;
+}
+
+.sidebar-nav a i {
+    width: 20px;
+    text-align: center;
+    font-size: 1.05em;
+}
+
+.nav-badge {
+    background: var(--danger);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 0.68em;
+    font-weight: 700;
+    margin-right: auto;
+    min-width: 20px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    gap: 8px;
+}
+
+.sidebar-footer button {
+    flex: 1;
+    padding: 9px;
+    border: 1px solid var(--border-light);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.78em;
+    font-weight: 600;
+    transition: var(--transition);
+    font-family: 'Cairo', sans-serif;
+}
+
+.sidebar-footer button:hover {
+    background: var(--bg-hover);
+    color: var(--text);
+}
+
+/* ========================================
+   التطبيق الرئيسي والمحتوى
+======================================== */
+#mainApp {
+    max-width: 100%;
+    margin: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+}
+
+.main-content {
+    flex: 1;
+    margin-right: calc(var(--sidebar-w) + 20px);
+    padding: 18px 14px 18px 22px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.topbar-left h1 {
+    font-size: 1.5em;
+    font-weight: 800;
+}
+
+.topbar-left p {
+    color: var(--text-muted);
+    font-size: 0.78em;
+}
+
+.topbar-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* ========================================
+   الأزرار
+======================================== */
+.btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.85em;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+    white-space: nowrap;
+    font-family: 'Cairo', sans-serif;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+    background: var(--bg-hover);
+}
+
+.btn-accent {
+    background: linear-gradient(135deg, var(--accent), #d97706);
+    color: #0f172a;
+}
+
+.btn-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245,158,11,0.3);
+}
+
+.btn-sm {
+    padding: 7px 14px;
+    font-size: 0.78em;
+    border-radius: 8px;
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: var(--transition);
+    font-size: 1em;
+}
+
+.btn-icon:hover {
+    background: var(--bg-hover);
+    color: var(--text);
+}
+
+.theme-toggle {
+    color: var(--accent);
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg);
+}
+
+.notif-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    position: relative;
+    transition: var(--transition);
+    font-size: 1em;
+}
+
+.notif-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text);
+}
+
+.notif-dot {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 8px;
+    height: 8px;
+    background: var(--danger);
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+}
+
+/* ========================================
+   شريط الأخبار
+======================================== */
+.news-bar {
+    background: var(--glass);
+    backdrop-filter: var(--blur);
+    border-radius: var(--radius-sm);
+    padding: 9px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border-light);
+    font-size: 0.8em;
+    overflow: hidden;
+}
+
+.news-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--danger);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+}
+
+@keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.5); }
+}
+
+.news-text {
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ========================================
+   بطاقات الإحصائيات
+======================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.stat-card {
+    background: var(--glass);
+    backdrop-filter: var(--blur);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    border: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1em;
+    margin-bottom: 8px;
+}
+
+.stat-icon.indigo {
+    background: rgba(99,102,241,0.15);
+    color: #818cf8;
+}
+
+.stat-icon.emerald {
+    background: rgba(34,197,94,0.15);
+    color: #4ade80;
+}
+
+.stat-icon.amber {
+    background: rgba(245,158,11,0.15);
+    color: #fbbf24;
+}
+
+.stat-icon.rose {
+    background: rgba(239,68,68,0.15);
+    color: #f87171;
+}
+
+.stat-value {
+    font-size: 1.5em;
+    font-weight: 800;
+}
+
+.stat-label {
+    font-size: 0.7em;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* ========================================
+   الكروت والتبويبات
+======================================== */
+.card {
+    background: var(--glass);
+    backdrop-filter: var(--blur);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light);
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.card-header h3 {
+    font-size: 0.95em;
+    font-weight: 700;
+}
+
+.card-body {
+    padding: 0;
+    overflow-x: auto;
+}
+
+.card-body.padded {
+    padding: 14px 18px;
+}
+
+.tabs {
+    display: flex;
+    gap: 3px;
+    background: var(--bg-hover);
+    padding: 3px;
+    border-radius: 10px;
+    flex-wrap: wrap;
+}
+
+.tab {
+    padding: 7px 14px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.84em;
+    font-weight: 600;
+    transition: var(--transition);
+    white-space: nowrap;
+    color: var(--text-muted);
+    font-family: 'Cairo', sans-serif;
+}
+
+.tab.active {
+    background: var(--bg-card);
+    color: var(--text);
+    box-shadow: var(--shadow);
+}
+
+.tab:hover:not(.active) {
+    color: var(--text);
+}
+
+/* ========================================
+   الجداول
+======================================== */
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84em;
+}
+
+table th {
+    text-align: right;
+    padding: 9px 10px;
+    background: var(--bg-hover);
+    color: var(--text-muted);
+    font-size: 0.7em;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border-bottom: 1px solid var(--border-light);
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-light);
+    white-space: nowrap;
+    font-size: 0.88em;
+}
+
+table tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+.badge {
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 0.72em;
+    font-weight: 700;
+}
+
+.badge.success {
+    background: rgba(34,197,94,0.15);
+    color: #4ade80;
+}
+
+.badge.warning {
+    background: rgba(245,158,11,0.15);
+    color: #fbbf24;
+}
+
+.badge.danger {
+    background: rgba(239,68,68,0.15);
+    color: #f87171;
+}
+
+.badge.info {
+    background: var(--badge-info);
+    color: var(--badge-info-text);
+}
+
+.pay-btn {
+    background: rgba(34,197,94,0.15);
+    color: #4ade80;
+    border: 1px solid rgba(34,197,94,0.2);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Cairo', sans-serif;
+    white-space: nowrap;
+}
+
+.pay-btn:hover {
+    background: rgba(34,197,94,0.25);
+}
+
+/* ========================================
+   ترقيم الصفحات
+======================================== */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--border-light);
+}
+
+.page-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border-light);
+    background: transparent;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: var(--transition);
+    font-family: 'Cairo', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+.page-btn:hover:not(.active):not(:disabled) {
+    background: var(--bg-hover);
+    color: var(--text);
+}
+
+.page-btn:disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   بطاقات الفواتير (عرض البطاقات)
+======================================== */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.invoice-card {
+    background: var(--glass);
+    backdrop-filter: var(--blur);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.invoice-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h3 {
+    font-size: 1em;
+}
+
+.card-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 16px 18px;
+}
+
+.card-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 0.88em;
+}
+
+.card-row:last-child {
+    border-bottom: none;
+}
+
+.card-label {
+    color: var(--text-muted);
+}
+
+.card-value {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.vessel-info {
+    background: var(--bg-hover);
+    padding: 10px;
+    border-radius: 10px;
+    margin: 8px 0;
+}
+
+.vessel-info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--border-light);
+    font-size: 0.85em;
+}
+
+.vessel-info-row:last-child {
+    border-bottom: none;
+}
+
+.voyage-date {
+    background: var(--primary);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    display: inline-block;
+}
+
+.card-footer {
+    padding: 14px 18px;
+    background: var(--bg-hover);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-light);
+}
+
+.card-total {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ========================================
+   النوافذ المنبثقة (Modal)
+======================================== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--modal-overlay);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    width: 95%;
+    max-width: 1200px;
+    animation: modalSlideUp 0.3s ease;
+    border: 1px solid var(--border-light);
+}
+
+@keyframes modalSlideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 18px 24px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.modal-header h2 {
+    font-size: 1.1em;
+    font-weight: 700;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-icon {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1em;
+}
+
+.btn-icon:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.1);
+}
+
+.close-button {
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    line-height: 1;
+    background: none;
+    border: none;
+    color: white;
+}
+
+.close-button:hover {
+    color: var(--danger);
+    transform: scale(1.2);
+}
+
+.modal-body {
+    padding: 24px;
+    max-height: calc(90vh - 120px);
+    overflow-y: auto;
+}
+
+/* ========================================
+   تنسيق الفاتورة (في النافذة المنبثقة)
+======================================== */
+.invoice-container {
+    background: var(--bg-card);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.invoice-company-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.invoice-company-logo {
+    width: 70px;
+    height: 70px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+    border: 2px solid var(--accent);
+    flex-shrink: 0;
+}
+
+.invoice-company-details h2 {
+    color: var(--accent);
+    margin: 0 0 4px;
+    font-size: 1.3em;
+}
+
+.invoice-company-details p {
+    margin-bottom: 8px;
+    opacity: 0.9;
+    font-style: italic;
+}
+
+.invoice-company-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 0.85em;
+}
+
+.invoice-company-meta i {
+    color: var(--accent);
+    margin-left: 5px;
+}
+
+.invoice-header {
+    background: var(--primary);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.invoice-header h2 {
+    font-size: 1.2em;
+}
+
+.invoice-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.info-box {
+    background: var(--bg-hover);
+    padding: 16px;
+    border-radius: 10px;
+    border-right: 4px solid var(--primary);
+}
+
+.info-box h4 {
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-size: 1em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.88em;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.charges-section {
+    margin-bottom: 24px;
+}
+
+.charges-section h3 {
+    color: var(--text);
+    margin-bottom: 16px;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.charges-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.charges-table th {
+    background: var(--primary);
+    color: white;
+    padding: 10px;
+    font-weight: 600;
+    text-align: center;
+    font-size: 0.85em;
+}
+
+.charges-table td {
+    padding: 9px;
+    border-bottom: 1px solid var(--border-light);
+    text-align: center;
+    font-size: 0.85em;
+}
+
+.charges-table tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+.invoice-summary {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.summary-box {
+    width: 320px;
+    background: var(--bg-hover);
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9em;
+}
+
+.summary-row.total {
+    border-bottom: none;
+    font-size: 1.1em;
+    font-weight: 700;
+    color: var(--primary);
+    padding-top: 12px;
+}
+
+/* ========================================
+   التوقيعات
+======================================== */
+.signature-section {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0 20px;
+    padding: 16px 0;
+    border-top: 2px dashed var(--border);
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.signature-box {
+    text-align: center;
+    width: 150px;
+}
+
+.signature-title {
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+.signature-name {
+    font-size: 1em;
+    margin-bottom: 3px;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.signature-line {
+    height: 2px;
+    background: var(--primary);
+    width: 100%;
+    margin: 6px 0;
+}
+
+.signature-date {
+    font-size: 0.8em;
+    color: var(--text-muted);
+}
+
+.signature-stamp {
+    font-size: 2.5em;
+    color: var(--danger);
+    opacity: 0.5;
+    transform: rotate(-15deg);
+}
+
+.invoice-footer {
+    text-align: center;
+    padding: 16px;
+    border-top: 2px solid var(--border-light);
+    color: var(--text-muted);
+    font-size: 0.85em;
+}
+
+/* ========================================
+   جدول الحاويات
+======================================== */
+.containers-detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 10px;
+    font-size: 0.85em;
+}
+
+.containers-detail-table th {
+    background: var(--accent2);
+    color: white;
+    padding: 8px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.containers-detail-table td {
+    padding: 8px;
+    border-bottom: 1px solid var(--border-light);
+    text-align: center;
+}
+
+.containers-detail-table tr:last-child td {
+    border-bottom: none;
+}
+
+.containers-detail-table tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+.container-number-cell {
+    font-weight: 600;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+/* ========================================
+   جداول المستخدمين
+======================================== */
+.users-table-container {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88em;
+}
+
+.users-table th {
+    background: var(--bg-hover);
+    padding: 12px 10px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+}
+
+.users-table td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.users-table tr:hover td {
+    background: var(--bg-hover);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+}
+
+.status-badge.active {
+    background: rgba(34,197,94,0.15);
+    color: var(--success);
+}
+
+.status-badge.inactive {
+    background: rgba(239,68,68,0.15);
+    color: var(--danger);
+}
+
+.action-btn {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8em;
+    margin: 0 2px;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.action-btn.edit {
+    background: #3498db;
+}
+
+.action-btn.edit:hover {
+    background: #2980b9;
+}
+
+.action-btn.reset {
+    background: #f39c12;
+}
+
+.action-btn.reset:hover {
+    background: #e67e22;
+}
+
+.action-btn.delete {
+    background: var(--danger);
+}
+
+.action-btn.delete:hover {
+    background: #c0392b;
+}
+
+/* ========================================
+   صندوق نتائج Drive
+======================================== */
+.drive-result-box {
+    background: var(--bg-card2);
+    color: var(--text);
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    padding: 15px;
+    border-radius: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    border: 1px solid var(--border);
+}
+
+.drive-result-box .btn-small {
+    font-size: 0.75em;
+    padding: 3px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.drive-result-box .btn-small:hover {
+    opacity: 0.8;
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   رسالة عدم وجود بيانات
+======================================== */
+.no-data {
+    text-align: center;
+    padding: 40px !important;
+    color: var(--text-muted);
+    font-size: 1.1em;
+}
+
+.no-data i {
+    font-size: 3em;
+    display: block;
+    margin-bottom: 12px;
+    opacity: 0.5;
+}
+
+/* ========================================
+   شريط التقدم
+======================================== */
+.progress-bar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    z-index: 10000;
+    display: none;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.progress-message {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-card);
+    padding: 10px 20px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    z-index: 10001;
+    display: none;
+    font-size: 0.9em;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.progress-message i {
+    margin-left: 8px;
+    color: var(--primary);
+}
+
+/* ========================================
+   زر التصدير
+======================================== */
+.export-btn {
+    background: var(--success);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 0.85em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+}
+
+.export-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(34,197,94,0.3);
+}
+
+/* ========================================
+   نموذج المستخدم
+======================================== */
+#userForm {
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    border-radius: 10px;
+    padding: 20px;
+    background: var(--bg-hover);
+}
+
+#userForm h3 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+/* ========================================
+   تنسيقات QR Code والأزرار المميزة
+======================================== */
+#qrcode-container-invoice {
+    background: white;
+    padding: 5px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.refresh-settings-btn {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white !important;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+}
+
+.refresh-settings-btn:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.5);
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+}
+
+.refresh-settings-btn i {
+    font-size: 1.2em;
+    transition: transform 0.3s ease;
+}
+
+.refresh-settings-btn:hover i {
+    animation: spin 1s ease;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.refresh-settings-btn.active {
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.3);
+    animation: pulse2 2s infinite;
+}
+
+@keyframes pulse2 {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+    70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* ========================================
+   تنسيقات الطباعة
+======================================== */
+@media print {
+    .sidebar,
+    .topbar,
+    .modal-header,
+    .modal-actions,
+    .close-button,
+    .btn,
+    .notif-btn,
+    .theme-toggle,
+    .news-bar,
+    .stats-grid,
+    .tabs,
+    .pagination,
+    .search-body,
+    .view-controls,
+    .menu-toggle {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .main-content {
+        margin-right: 0 !important;
+        padding: 0 !important;
+    }
+
+    .card {
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    .invoice-company-header,
+    .invoice-header,
+    .charges-table th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .signature-stamp {
+        opacity: 0.3;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #invoicePrint,
+    #invoicePrint * {
+        visibility: visible;
+    }
+
+    #invoicePrint {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+        background: white;
+        font-size: 12pt;
+    }
+}
+
+/* ========================================
+   منع التفاف النص
+======================================== */
+#invoicePrint .charges-table td {
+    white-space: nowrap !important;
+    padding: 8px 4px !important;
+}
+
+#invoicePrint .charges-table {
+    table-layout: auto !important;
+    min-width: 100%;
+}
+
+#invoicePrint .charges-section {
+    overflow-x: auto !important;
+}
+
+.pdf-export-nowrap .charges-table td {
+    white-space: nowrap !important;
+}
+
+/* ========================================
+   شريط الأخبار المتحرك (قديم - محفوظ للتوافق)
+======================================== */
+.news-ticker-container {
+    background: var(--glass);
+    backdrop-filter: var(--blur);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    border-radius: var(--radius-sm);
+    margin: 8px 0;
+    box-shadow: var(--shadow);
+    direction: rtl;
+    border: 1px solid var(--border-light);
+    height: 44px;
+    overflow: hidden;
+}
+
+.news-ticker-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--danger);
+    padding: 5px 14px;
+    border-radius: 20px;
+    color: white;
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.news-ticker-header i {
+    font-size: 1rem;
+}
+
+.news-ticker-wrapper {
+    flex: 1;
+    overflow: hidden;
+    margin: 0 10px;
+    position: relative;
+    height: 44px;
+    display: flex;
+    align-items: center;
+}
+
+.news-ticker {
+    white-space: nowrap;
+    direction: ltr;
+    position: relative;
+    width: 100%;
+}
+
+.news-ticker-content {
+    display: inline-block;
+    white-space: nowrap;
+    direction: rtl;
+    vertical-align: middle;
+}
+
+.news-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 12px;
+    padding: 4px 14px;
+    background: var(--bg-hover);
+    border-radius: 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid var(--border-light);
+}
+
+.news-item:hover {
+    background: var(--border);
+    transform: translateY(-2px);
+}
+
+.news-icon {
+    font-size: 0.8rem;
+    color: var(--accent);
+}
+
+.news-separator {
+    display: inline-block;
+    margin: 0 6px;
+    font-size: 0.9rem;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+@keyframes scrollTicker {
+    0% { transform: translateY(-50%) translateX(100%); }
+    100% { transform: translateY(-50%) translateX(-100%); }
+}
+
+@keyframes tickerScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ========================================
+   متجاوب - شاشات متوسطة
+======================================== */
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(105%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-right: 12px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* ========================================
+   متجاوب - شاشات صغيرة
+======================================== */
+@media (max-width: 768px) {
+    .user-bar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .user-info {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .company-info {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .company-meta {
+        justify-content: center;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .toolbar {
+        flex-direction: column;
+    }
+
+    .toolbar-section {
+        justify-content: center;
+    }
+
+    .view-controls {
+        flex-direction: column;
+    }
+
+    .cards-container {
+        grid-template-columns: 1fr;
+    }
+
+    .signature-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .modal-content {
+        margin: 10px;
+    }
+
+    .invoice-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-box {
+        width: 100%;
+    }
+
+    table {
+        font-size: 0.78em;
+    }
+
+    table th,
+    table td {
+        padding: 6px 8px;
+    }
+
+    .news-ticker-container {
+        padding: 0 8px;
+    }
+
+    .news-ticker-header {
+        padding: 4px 10px;
+        font-size: 0.7rem;
+    }
+
+    .news-item {
+        margin: 0 6px;
+        padding: 3px 10px;
+        font-size: 0.75rem;
+    }
+}
+
+/* ========================================
+   متجاوب - شاشات صغيرة جداً
+======================================== */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 30px 20px;
+    }
+
+    .login-tabs {
+        flex-direction: column;
+        border-radius: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-group {
+        flex-wrap: wrap;
+    }
+
+    .users-table {
+        font-size: 0.8em;
+    }
+
+    .action-btn {
+        padding: 3px 6px;
+        font-size: 0.7em;
+    }
+
+    .news-ticker-header span {
+        display: none;
+    }
+
+    .news-ticker-header i {
+        margin: 0;
+    }
+
+    .news-ticker-header {
+        padding: 4px 8px;
+    }
+}
+
+/* ========================================
+   زر القائمة للجوال
+======================================== */
+/* ========================================
+   زر القائمة الجانبية للجوال
+======================================== */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 1100;
+    width: 44px;
+    height: 44px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.3em;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 1024px) {
+    .menu-toggle {
+        display: flex !important;
+    }
+
+    .sidebar {
+        transform: translateX(105%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-right: 0 !important;
+    }
+}
+/* ========================================
+   شريط التمرير (Scrollbar)
+======================================== */
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ========================================
+   صفوف مرنة (Row/Col)
+======================================== */
+.row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.col {
+    flex: 1;
+    min-width: 150px;
+}
+
+.checkbox-cell {
+    width: 32px;
+    text-align: center;
+}
+
+/* ========================================
+   عناصر قديمة محفوظة للتوافق
+======================================== */
+.user-bar {
+    display: none;
+}
+
+.company-bar {
+    display: none;
+}
+
+.container {
+    padding: 0;
+}
+
+header {
+    display: none;
+}
+
+.toolbar {
+    display: none;
+}
+
+.invoice-type-tabs {
+    display: none;
+}
+
+.reports-tabs {
+    display: none;
+}
+
+.reports-container {
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    margin: 12px 0;
+    padding: 20px;
+}
+
+.view-controls {
+    background: var(--glass);
+    backdrop-filter: var(--blur);
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border: 1px solid var(--border-light);
+}
+
+.advanced-search {
+    background: var(--glass);
+    backdrop-filter: var(--blur);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+}
+
+.search-header {
+    padding: 12px 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-body {
+    padding: 0 18px;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.search-body.show {
+    padding: 18px;
+    max-height: 600px;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.search-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+/* ========================================
+   إصلاح تغطية الشريط الجانبي للمحتوى
+======================================== */
+.main-content {
+    margin-right: calc(var(--sidebar-w) + 20px) !important;
+    padding: 18px 14px 18px 22px !important;
+    width: auto !important;
+    max-width: none !important;
+}
+
+@media (max-width: 1024px) {
+    .main-content {
+        margin-right: 12px !important;
+    }
+}
+
+/* ========================================
+   زيادة حجم الخطوط
+======================================== */
+body {
+    font-size: 16px;
+}
+
+table {
+    font-size: 0.9em !important;
+}
+
+table th {
+    font-size: 0.78em !important;
+}
+
+table td {
+    font-size: 0.92em !important;
+}
+
+.sidebar-nav a {
+    font-size: 0.95em !important;
+}
+
+.stat-value {
+    font-size: 1.6em !important;
+}
+
+.stat-label {
+    font-size: 0.8em !important;
+}
+
+.topbar-left h1 {
+    font-size: 1.6em !important;
+}
+
+.btn {
+    font-size: 0.9em !important;
+}
+
+.tab {
+    font-size: 0.88em !important;
+}
+
+.form-group label {
+    font-size: 0.85em !important;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    font-size: 0.95em !important;
+}
+
+.modal-header h2 {
+    font-size: 1.1em !important;
+}
+
+/* ========================================
+   نهاية الملف
+======================================== */
+
+/* ========================================
+   إصلاح عرض الشاشة الكامل
+======================================== */
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+}
+
+#mainApp {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.main-content {
+    width: calc(100% - var(--sidebar-w) - 20px) !important;
+    max-width: 100% !important;
+    min-height: 100vh;
+}
+
+@media (max-width: 1024px) {
+    .main-content {
+        width: 100% !important;
+        margin-right: 12px !important;
+    }
+}
+
+/* ========================================
+   إصلاح النوافذ المنبثقة
+======================================== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--modal-overlay);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.modal[style*="display: block"],
+.modal.show {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ========================================
+   إصلاح حركة شريط الأخبار
+======================================== */
+.news-bar {
+    overflow: hidden;
+    position: relative;
+}
+
+.news-text {
+    display: inline-block;
+    white-space: nowrap;
+    animation: tickerScroll 40s linear infinite;
+}
+
+@keyframes tickerScroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+.modal.show {
+    display: flex !important;
+}
+
+/* ========================================
+   تثبيت شكل الفاتورة والمطالبة في كلا الوضعين
+======================================== */
+.invoice-container,
+#invoicePrint,
+#reportPreviewModalContent,
+.report-content > div {
+    background: #ffffff !important;
+    color: #000000 !important;
+}
+
+.invoice-container .info-box,
+#invoicePrint .info-box,
+.invoice-container .summary-box,
+#invoicePrint .summary-box {
+    background: #f8f9fa !important;
+}
+
+.invoice-container .info-row,
+#invoicePrint .info-row,
+.invoice-container .summary-row,
+#invoicePrint .summary-row,
+.invoice-container .info-row span,
+#invoicePrint .info-row span,
+.invoice-container .summary-row span,
+#invoicePrint .summary-row span {
+    color: #000000 !important;
+}
+
+.invoice-container .charges-table td,
+#invoicePrint .charges-table td,
+.report-content table td {
+    color: #000000 !important;
+}
+
+.invoice-container h3,
+.invoice-container h4,
+#invoicePrint h3,
+#invoicePrint h4 {
+    color: #1e3c72 !important;
+}
+
+.invoice-container .invoice-footer,
+#invoicePrint .invoice-footer {
+    color: #333333 !important;
+}
+
+#reportPreviewModal .report-header {
+    background: linear-gradient(135deg, #1e3c72, #2a5298) !important;
+    color: #ffffff !important;
+}
+
+#reportPreviewModal .report-footer {
+    background: #1e3c72 !important;
+    color: #ffffff !important;
+}
+
+/* ========================================
+   إصلاح تحديد الصفوف في الوضع الداكن
+======================================== */
+.dark-mode .data-table tbody tr.selected-row,
+.dark-mode .selected-row {
+    background-color: rgba(99,102,241,0.25) !important;
+    color: #fff !important;
+}
+
+.dark-mode .data-table tbody tr.selected-row td,
+.dark-mode .selected-row td {
+    color: #fff !important;
+}
+
+.dark-mode .data-table tbody tr:hover,
+.dark-mode table tbody tr:hover {
+    background-color: rgba(255,255,255,0.05) !important;
+}
+
+/* ========================================
+   إصلاح أزرار التبديل (جدول/بطاقات)
+======================================== */
+.tab.active {
+    background: var(--bg-card) !important;
+    color: var(--text) !important;
+    font-weight: 600 !important;
+}
+
+.dark-mode .tab.active {
+    background: rgba(99,102,241,0.2) !important;
+    color: #fff !important;
+}
+
+/* ========================================
+   تحسين وضوح الخطوط
+======================================== */
+body {
+    font-weight: 500 !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
+}
+
+table td, table th {
+    font-weight: 500 !important;
+}
+
+.card-header h3, .topbar-left h1, .stat-value {
+    font-weight: 700 !important;
+}
+
+.dark-mode table td {
+    color: #e2e8f0 !important;
+}
+
+.dark-mode .stat-label, .dark-mode .text-muted {
+    color: #94a3b8 !important;
+}
+
+/* ========================================
+   شريط التحكم - نص أبيض ثقيل داكن و فاتح
+======================================== */
+.card-header label,
+.card-header span,
+.card-header .text-muted {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+}
+
+.light-mode .card-header label,
+.light-mode .card-header span,
+.light-mode .card-header .text-muted {
+    color: #0f172a !important;
+    font-weight: 700 !important;
+}
+
+/* ========================================
+   مطالبة التحصيل - نص أسود ثقيل
+======================================== */
+.report-content table td,
+.report-content table th,
+#reportContent table td,
+#reportContent table th {
+    color: #000000 !important;
+    font-weight: 700 !important;
+}
+
+.report-content .stat-value,
+#reportContent .stat-value {
+    color: #000000 !important;
+    font-weight: 800 !important;
+}
+
+.report-content .stat-label,
+#reportContent .stat-label {
+    color: #333333 !important;
+    font-weight: 600 !important;
+}
+
+/* ========================================
+   أزرار الشريط العلوي في الوضع النهاري
+======================================== */
+.light-mode .btn-icon,
+.light-mode .notif-btn,
+.light-mode .theme-toggle {
+    color: #1e293b !important;
+    border-color: #cbd5e1 !important;
+    background: #ffffff !important;
+}
+
+.light-mode .btn-icon:hover,
+.light-mode .notif-btn:hover,
+.light-mode .theme-toggle:hover {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+.light-mode .theme-toggle {
+    color: #f59e0b !important;
+}
+
+
+/* ========================================
+   تحسين الخطوط لجعلها ثقيلة وواضحة
+======================================== */
+
+/* جعل الخط الأساسي أكثر ثقلاً */
+body,
+.main-content,
+.card,
+.modal-content {
+    font-weight: 600 !important;
+}
+
+/* جعل عناوين الجداول والأرقام ثقيلة */
+table td,
+table th,
+.data-table td,
+.data-table th {
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+}
+
+/* جعل أرقام الإجماليات في البطاقات ثقيلة */
+.stat-value,
+#totalSum,
+#taxSum,
+#totalUSD,
+.invoiceCount {
+    font-weight: 800 !important;
+    font-size: 1.6rem !important;
+}
+
+/* جعل عناوين الصفحة ثقيلة */
+.topbar-left h1,
+.page-title,
+#pageTitle {
+    font-weight: 800 !important;
+    font-size: 1.6rem !important;
+}
+
+/* جعل نصوص الأزرار ثقيلة */
+.btn,
+.tab,
+.pagination-btn,
+.login-btn,
+.sidebar-nav a {
+    font-weight: 700 !important;
+}
+
+/* جعل أرقام الفواتير في البطاقات ثقيلة */
+.card-value,
+.card-total,
+.invoice-card .card-header h3 {
+    font-weight: 700 !important;
+}
+
+/* جعل محتوى الفاتورة المنبثقة ثقيلاً */
+#invoicePrint td,
+#invoicePrint th,
+#invoicePrint .info-row,
+#invoicePrint .summary-row {
+    font-weight: 600 !important;
+}
+
+/* جعل أرقام العملة والمبالغ ثقيلة */
+.currency-amount,
+.total-amount,
+.payment-amount {
+    font-weight: 800 !important;
+}
+
+/* جعل عناوين الأقسام ثقيلة */
+.card-header h3,
+.modal-header h2,
+.section-title {
+    font-weight: 800 !important;
+}
+
+/* ========================================
+   تنسيق البحث المتقدم - صفين أفقيين
+======================================== */
+
+.search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.search-row .search-field {
+    flex: 1;
+    min-width: 140px;
+}
+
+.search-field label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.search-field input,
+.search-field select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 0.8rem;
+}
+
+/* للشاشات الصغيرة */
+@media (max-width: 900px) {
+    .search-row .search-field {
+        min-width: calc(33.33% - 12px);
+    }
+}
+
+@media (max-width: 600px) {
+    .search-row .search-field {
+        min-width: calc(50% - 12px);
+    }
+}
+
+@media (max-width: 400px) {
+    .search-row .search-field {
+        min-width: 100%;
+    }
+}
+
+/* ========================================
+   إصلاح تصدير PDF - نص أسود ورؤوس واضحة
+======================================== */
+@media print {
+    * {
+        color: #000000 !important;
+        text-shadow: none !important;
+    }
+
+    table th {
+        background: #1e3c72 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        font-size: 10pt !important;
+        white-space: normal !important;
+        word-wrap: break-word !important;
+        padding: 6px 4px !important;
+    }
+
+    table td {
+        color: #000000 !important;
+        font-weight: 600 !important;
+        font-size: 9pt !important;
+        border: 1px solid #cccccc !important;
+        padding: 4px !important;
+    }
+
+    .invoice-container,
+    .report-content > div,
+    #invoicePrint {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+}
+
+/* ========================================
+   إصلاح تقطع الحروف في التصدير
+======================================== */
+@media print {
+    table th {
+        letter-spacing: 0 !important;
+        word-spacing: normal !important;
+        font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif !important;
+        white-space: normal !important;
+        font-size: 8pt !important;
+        padding: 4px 2px !important;
+        text-transform: none !important;
+    }
+    
+    table td {
+        font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif !important;
+    }
+
+    table {
+        font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif !important;
+    }
+}
+
+/* ========================================
+   إصلاح تصدير PDF - عزل العناصر المؤقتة
+======================================== */
+
+/* منع العناصر المؤقتة من وراثة تنسيقات body العامة */
+body > div[style*="position: absolute"][style*="left: -9999px"] {
+    font-weight: bold !important;
+    font-family: 'Segoe UI', Tahoma, sans-serif !important;
+    line-height: 1.3 !important;
+    color: #000 !important;
+    background: #fff !important;
+    width: 1100px !important;
+    padding: 15px 20px 35px 20px !important;
+    margin: 0 !important;
+}
+
+body > div[style*="position: absolute"][style*="left: -9999px"] * {
+    font-weight: bold !important;
+    line-height: 1.3 !important;
+}
+
+body > div[style*="position: absolute"][style*="left: -9999px"] table {
+    font-size: 0.95em !important;
+}
+
+body > div[style*="position: absolute"][style*="left: -9999px"] table th {
+    font-size: 0.85em !important;
+    font-weight: bold !important;
+    padding: 8px 6px !important;
+}
+
+body > div[style*="position: absolute"][style*="left: -9999px"] table td {
+    font-size: 0.85em !important;
+    font-weight: bold !important;
+    padding: 7px 5px !important;
+}
+
+body > div[style*="position: absolute"][style*="left: -9999px"] .page-total-row td,
+body > div[style*="position: absolute"][style*="left: -9999px"] .grand-total-row td {
+    font-weight: bold !important;
+}
+
+/* تكبير الهوامش لملء المساحة الفارغة */
+body > div[style*="position: absolute"][style*="left: -9999px"] .report-header {
+    padding: 18px 20px !important;
+}
+
+body > div[style*="position: absolute"][style*="left: -9999px"] .report-info {
+    padding: 12px 20px !important;
+    margin-bottom: 5px !important;
+}
+
+body > div[style*="position: absolute"][style*="left: -9999px"] .report-table {
+    margin: 12px 0 !important;
+}
+
+body > div[style*="position: absolute"][style*="left: -9999px"] .report-footer {
+    padding: 12px !important;
+    margin-top: 15px !important;
+}
+
+body > div[style*="position: absolute"][style*="left: -9999px"] .summary-section {
+    margin-top: 15px !important;
+    gap: 15px !important;
+}
+
+body > div[style*="position: absolute"][style*="left: -9999px"] .summary-box {
+    padding: 12px 15px !important;
+}
+
+body > div[style*="position: absolute"][style*="left: -9999px"] body {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* ✅ معالجة ترقيم الصفحات - إضافة هامش سفلي كبير */
+body > div[style*="position: absolute"][style*="left: -9999px"] div[style*="text-align: left"] {
+    padding-bottom: 15px !important;
+    margin-bottom: 10px !important;
+    margin-top: 20px !important;
+}
+
+/* ✅ إضافة فاصل واضح في نهاية كل صفحة */
+body > div[style*="position: absolute"][style*="left: -9999px"] .report-footer + div[style*="text-align: left"] {
+    padding-top: 15px !important;
+}
+
+/* ✅ في حالة الصفحة الأخيرة - إضافة مساحة إضافية */
+body > div[style*="position: absolute"][style*="left: -9999px"] .report-footer {
+    margin-bottom: 25px !important;
+}
+
+/* ✅ إجبار جميع نصوص التقرير على اللون الأسود */
+body > div[style*="position: absolute"][style*="left: -9999px"] {
+    color: #000000 !important;
+}
+
+body > div[style*="position: absolute"][style*="left: -9999px"] * {
+    color: #000000 !important;
+}
+
+/* ✅ استثناء: headers تبقى بألوانها */
+body > div[style*="position: absolute"][style*="left: -9999px"] .report-header,
+body > div[style*="position: absolute"][style*="left: -9999px"] .report-header * {
+    color: #ffffff !important;
+}
+
+body > div[style*="position: absolute"][style*="left: -9999px"] .report-footer,
+body > div[style*="position: absolute"][style*="left: -9999px"] .report-footer * {
+    color: #ffffff !important;
+}
+
+/* ✅ رؤوس الجدول تبقى بيضاء */
+body > div[style*="position: absolute"][style*="left: -9999px"] table th {
+    color: #ffffff !important;
+}
+
+/* ✅ صفوف الإجمالي تبقى بألوانها */
+body > div[style*="position: absolute"][style*="left: -9999px"] .page-total-row td {
+    color: #000000 !important;
+}
+
+body > div[style*="position: absolute"][style*="left: -9999px"] .grand-total-row td {
+    color: #000000 !important;
+}
+
+.card-header label[for] + label,
+.card-header div[style*="display:flex"] label {
+    color: #ffffff !important;
+}
+
+/* ========================================
+   تأثيرات جمالية على بطاقات الفواتير
+======================================== */
+
+/* ظل وتحريك للبطاقات */
+.invoice-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--border-light);
+}
+
+.invoice-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* تدرج لوني لرأس البطاقة */
+.invoice-card .card-header {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+}
+
+/* تأثير نبض للأيقونات */
+.invoice-card .card-header i {
+    transition: transform 0.3s ease;
+}
+
+.invoice-card:hover .card-header i {
+    transform: scale(1.1);
+}
+
+/* تحسين مظهر المعلومات داخل البطاقة */
+.invoice-card .vessel-info {
+    background: linear-gradient(135deg, rgba(67,97,238,0.05), rgba(58,12,163,0.05));
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.invoice-card:hover .vessel-info {
+    background: linear-gradient(135deg, rgba(67,97,238,0.1), rgba(58,12,163,0.1));
+}
+
+/* تحسين تذييل البطاقة */
+.invoice-card .card-footer {
+    background: linear-gradient(135deg, rgba(67,97,238,0.03), rgba(58,12,163,0.03));
+}
+
+/* تنسيق سعر الصرف */
+.card-row .card-value {
+    transition: color 0.3s ease;
+}
+
+.invoice-card:hover .card-row .card-value {
+    color: var(--primary);
+}
+
+/* تنسيق تاريخ الرحلة */
+.voyage-date {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    transition: all 0.3s ease;
+}
+
+.invoice-card:hover .voyage-date {
+    transform: scale(1.05);
+}
+
+/* ========================================
+   التقارير - ألوان الوضع الليلي + أزرار احترافية
+======================================== */
+
+/* ========== ألوان التقارير في الوضع الداكن ========== */
+.dark-mode #reportContent,
+.dark-mode #reportContent *,
+.dark-mode #reportContent table td,
+.dark-mode #reportContent p,
+.dark-mode #reportContent span,
+.dark-mode #reportContent div,
+.dark-mode #reportContent h3,
+.dark-mode #reportContent h4 {
+    color: #ffffff !important;
+}
+
+.dark-mode #reportContent table th {
+    background: #4361ee !important;
+    color: #ffffff !important;
+}
+
+.dark-mode #reportContent table td {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+    border-bottom: 1px solid #334155 !important;
+}
+
+.dark-mode #reportContent table tr:hover td {
+    background: rgba(255,255,255,0.05) !important;
+}
+
+.dark-mode .report-stats .stat-item {
+    background: rgba(255,255,255,0.05) !important;
+    border: 1px solid #334155 !important;
+}
+
+.dark-mode .report-stats .stat-value {
+    color: #818cf8 !important;
+}
+
+.dark-mode .report-stats .stat-label {
+    color: #94a3b8 !important;
+}
+
+.dark-mode #reportTitle {
+    color: #ffffff !important;
+}
+
+/* ========== أزرار التقارير - تصميم عصري ========== */
+.reports-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 12px 16px !important;
+    background: var(--bg-hover);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.reports-tabs .report-tab {
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.88em;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.reports-tabs .report-tab::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--primary);
+    opacity: 0;
+    border-radius: 30px;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+
+.reports-tabs .report-tab:hover::before {
+    opacity: 0.08;
+}
+
+.reports-tabs .report-tab:hover {
+    color: var(--text);
+    transform: translateY(-1px);
+}
+
+.reports-tabs .report-tab.active {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.35);
+}
+
+.reports-tabs .report-tab.active::before {
+    display: none;
+}
+
+/* أيقونات للتبويبات */
+.reports-tabs .report-tab::after {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 0.85em;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.reports-tabs .report-tab:nth-child(1)::after { content: "\f073"; }
+.reports-tabs .report-tab:nth-child(2)::after { content: "\f133"; }
+.reports-tabs .report-tab:nth-child(3)::after { content: "\f0c0"; }
+.reports-tabs .report-tab:nth-child(4)::after { content: "\f21a"; }
+
+.reports-tabs .report-tab:hover::after { opacity: 1; }
+
+.reports-tabs .report-tab.active::after {
+    opacity: 1;
+    color: #ffd700;
+}
+
+/* الوضع الداكن للأزرار */
+.dark-mode .reports-tabs {
+    background: rgba(255,255,255,0.02);
+}
+
+.dark-mode .reports-tabs .report-tab {
+    color: #94a3b8;
+}
+
+.dark-mode .reports-tabs .report-tab:hover {
+    color: #e2e8f0;
+    background: rgba(255,255,255,0.05);
+}
+
+.dark-mode .reports-tabs .report-tab.active {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    color: #ffffff;
+}
+
+@media (max-width: 600px) {
+    .reports-tabs .report-tab {
+        padding: 8px 14px;
+        font-size: 0.78em;
+        gap: 4px;
+    }
+}
+
+/* ========================================
+   إصلاح ألوان الخلفية في الوضع الليلي
+======================================== */
+
+/* خلفية صفوف إشعارات الخصم */
+.dark-mode tr[style*="background: rgba(247,37,133,0.05)"] {
+    background: rgba(247,37,133,0.15) !important;
+}
+
+/* خلفية تفاصيل الحاويات */
+.dark-mode td[style*="background: rgb(248, 249, 250)"] {
+    background: #1e293b !important;
+}
+
+.dark-mode .containers-detail-table {
+    background: #1e293b !important;
+}
+
+.dark-mode .containers-detail-table td {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-bottom: 1px solid #334155 !important;
+}
+
+/* خلفية بيضاء للعناصر داخل تفاصيل الفاتورة */
+.dark-mode #invoicePrint {
+    background: #ffffff !important;
+    color: #000000 !important;
+}
+
+.dark-mode #invoicePrint .info-box {
+    background: #f8f9fa !important;
+}
+
+.dark-mode #invoicePrint .info-row {
+    color: #000000 !important;
+}
+
+.dark-mode #invoicePrint .charges-table td {
+    background: #ffffff !important;
+    color: #000000 !important;
+}
+
+.dark-mode #invoicePrint .summary-box {
+    background: #f8f9fa !important;
+}
+
+/* ========================================
+   إصلاح خلفية تفاصيل بنود إشعارات الخصم في الوضع الليلي
+======================================== */
+
+.dark-mode #creditPrint {
+    background: #ffffff !important;
+    color: #000000 !important;
+}
+
+.dark-mode #creditPrint .credit-info-box {
+    background: #f8f9fa !important;
+    color: #000000 !important;
+}
+
+.dark-mode #creditPrint .credit-summary-box {
+    background: #f8f9fa !important;
+    color: #000000 !important;
+}
+
+.dark-mode #creditPrint table td {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-bottom: 1px solid #e0e0e0 !important;
+}
+
+.dark-mode #creditPrint table th {
+    background: #f72585 !important;
+    color: #ffffff !important;
+}
+
+.dark-mode #creditPrint .notes-box {
+    background: #fff3cd !important;
+    color: #000000 !important;
+}
+
+.dark-mode #creditPrint .invoice-footer {
+    color: #6c757d !important;
+}
+
+/* ========================================
+   لون خلفية التبويب النشط في القائمة الجانبية - الوضع النهاري
+======================================== */
+
+.light-mode .sidebar-nav a.active {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+/* ========================================
+   تنسيق التقارير - النسخة الأصلية
+======================================== */
+
+/* جدول التقرير - الوضع النهاري */
+#reportContent table.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin: 20px 0;
+    font-size: 0.9em;
+}
+
+#reportContent table.report-table th {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    color: #ffffff;
+    padding: 14px 10px;
+    font-weight: 700;
+    font-size: 0.9em;
+    text-align: center;
+    border: none;
+}
+
+#reportContent table.report-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e9ecef;
+    text-align: center;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: #000000;
+}
+
+#reportContent table.report-table tbody tr:hover td {
+    background: #f1f5f9;
+}
+
+#reportContent table.report-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* صفوف الإجمالي */
+#reportContent table.report-table .total-row,
+#reportContent table.report-table .page-total-row {
+    background: #e8f0fe;
+    font-weight: bold;
+}
+
+#reportContent table.report-table .grand-total-row {
+    background: #d1ecf1;
+    font-weight: bold;
+}
+
+/* بطاقات الإحصائيات */
+#reportContent .report-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+#reportContent .report-stats .stat-item {
+    background: #f8f9fa;
+    padding: 18px 15px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+#reportContent .report-stats .stat-label {
+    color: #6c757d;
+    font-size: 0.85em;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+#reportContent .report-stats .stat-value {
+    font-size: 1.6em;
+    font-weight: 800;
+    color: #4361ee;
+}
+
+/* عنوان التقرير */
+#reportTitle {
+    color: #1e3c72 !important;
+    font-weight: 700;
+    font-size: 1.3em;
+}
+
+#reportContent h3 {
+    color: #4361ee !important;
+    font-weight: 700;
+    font-size: 1.1em;
+    margin-bottom: 15px;
+}
+
+#reportContent h4 {
+    color: #1e3c72 !important;
+    font-weight: 600;
+}
+
+/* رسالة لا توجد بيانات */
+#reportContent .no-data {
+    color: #6c757d;
+    font-size: 1.1em;
+    padding: 40px;
+}
+
+/* ============================================
+   الوضع الداكن - ألوان التقارير
+=========================================== */
+.dark-mode #reportContent table.report-table {
+    background: #1e293b;
+}
+
+.dark-mode #reportContent table.report-table th {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    color: #ffffff;
+}
+
+.dark-mode #reportContent table.report-table td {
+    color: #e2e8f0;
+    border-bottom: 1px solid #334155;
+}
+
+.dark-mode #reportContent table.report-table tbody tr:hover td {
+    background: rgba(255,255,255,0.04);
+}
+
+.dark-mode #reportContent table.report-table .total-row,
+.dark-mode #reportContent table.report-table .page-total-row {
+    background: rgba(67,97,238,0.12);
+}
+
+.dark-mode #reportContent table.report-table .grand-total-row {
+    background: rgba(67,97,238,0.18);
+}
+
+.dark-mode #reportContent .report-stats .stat-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid #334155;
+}
+
+.dark-mode #reportContent .report-stats .stat-label {
+    color: #94a3b8;
+}
+
+.dark-mode #reportContent .report-stats .stat-value {
+    color: #818cf8;
+}
+
+.dark-mode #reportContent h3 {
+    color: #818cf8 !important;
+}
+
+.dark-mode #reportContent h4 {
+    color: #e2e8f0 !important;
+}
+
+.dark-mode #reportContent .no-data {
+    color: #94a3b8;
+}
+
+#reportContent table th {
+    color: #ffffff !important;
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام الفواتير | DCHC</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+<button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+
+<!-- ==================== الشريط الجانبي ==================== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo"><i class="fas fa-ship"></i></div>
+    <h2>DCHC</h2>
+    <p>DAMIETTA CONTAINER</p>
+  </div>
+  <div class="sidebar-user">
+    <div class="user-avatar" id="sidebarAvatar">م</div>
+    <div class="user-info">
+      <div class="uname" id="sidebarName">-</div>
+      <div class="urole" id="sidebarRole">-</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav" id="sidebarNav">
+    <div class="nav-section">رئيسية</div>
+    <a href="#invoices?type=cash" data-nav="cash"><i class="fas fa-file-invoice"></i> فواتير نقدية</a>
+    <a href="#invoices?type=postponed" data-nav="postponed"><i class="fas fa-clock"></i> فواتير آجلة</a>
+    <a href="#invoices?type=" data-nav="all"><i class="fas fa-list"></i> كل الفواتير</a>
+    <a href="#containers" data-nav="containers"><i class="fas fa-box"></i> بحث الحاويات</a>
+    <a href="#statement" data-nav="statement"><i class="fas fa-file-invoice-dollar"></i> كشف حساب</a>
+    <a href="#reports" data-nav="reports"><i class="fas fa-chart-line"></i> التقارير</a>
+    <div class="nav-section" id="adminSection" style="display:none;">إدارة</div>
+    <a href="#admin/files" data-nav="admin-files" data-admin="1" style="display:none;"><i class="fas fa-database"></i> ملفات البيانات</a>
+    <a href="#admin/users" data-nav="admin-users" data-admin="1" style="display:none;"><i class="fas fa-users"></i> المستخدمون</a>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="btn btn-outline btn-sm" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> خروج</button>
+  </div>
+</aside>
+
+<!-- ==================== شاشة تسجيل الدخول ==================== -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-container">
+    <div class="login-header">
+      <div class="logo"><i class="fas fa-ship"></i></div>
+      <h2>نظام الفواتير المتقدم</h2>
+      <p>شركة دمياط لتداول الحاويات و البضائع</p>
+    </div>
+    <div class="login-tabs">
+      <button class="tab-btn active" data-login-tab="login">تسجيل الدخول</button>
+      <button class="tab-btn" data-login-tab="guest">دخول زائر</button>
+    </div>
+    <div id="loginForm" class="login-form active">
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> اسم المستخدم أو البريد الإلكتروني</label>
+        <input type="text" id="loginUsername" autocomplete="username" placeholder="أدخل اسم المستخدم أو البريد الإلكتروني">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> كلمة المرور</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" placeholder="أدخل كلمة المرور">
+      </div>
+      <button class="login-btn" id="loginBtn"><i class="fas fa-sign-in-alt"></i> دخول</button>
+    </div>
+    <div id="guestForm" class="login-form">
+      <div class="form-group">
+        <label><i class="fas fa-building"></i> الرقم الضريبي</label>
+        <input type="text" id="guestTaxNumber" placeholder="أدخل الرقم الضريبي">
+        <small class="form-text">اختياري - للبحث عن فواتيرك النقدية</small>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-barcode"></i> رقم البوليصة</label>
+        <input type="text" id="guestBlNumber" placeholder="أدخل رقم البوليصة">
+        <small class="form-text">اختياري - للبحث عن فاتورة محددة</small>
+      </div>
+      <button class="login-btn" id="guestBtn"><i class="fas fa-user"></i> دخول كزائر</button>
+      <small class="form-text">ملاحظة: الزائر لا يرى الفواتير الآجلة</small>
+    </div>
+    <div id="loginMessage" class="login-message"></div>
+  </div>
+</div>
+
+<!-- ==================== التطبيق ==================== -->
+<main class="main-content" id="mainApp" style="display:none;">
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1 id="pageTitle">الفواتير</h1>
+      <p id="pageSubtitle"></p>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-outline btn-sm theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+  </div>
+  <div id="view"></div>
+</main>
+
+<!-- ==================== نافذة عامة ==================== -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modalTitle">-</h3>
+      <button class="close-button" id="modalClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
